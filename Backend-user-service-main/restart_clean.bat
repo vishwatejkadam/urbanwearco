@@ -1,0 +1,13 @@
+@echo off
+echo Cleaning and restarting User Service...
+SET PATH=C:\Program Files\apache-maven-3.9.12\bin;%PATH%
+
+echo Deleting target folder...
+rmdir /s /q target
+
+echo Building fresh...
+mvn clean compile -DskipTests
+
+echo Starting service...
+mvn spring-boot:run
+pause

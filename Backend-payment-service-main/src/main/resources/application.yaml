@@ -1,0 +1,203 @@
+##spring:
+##  kafka:
+##    bootstrap-servers: localhost:9092
+##    consumer:
+##      group-id: payment-service-group
+##      auto-offset-reset: earliest
+##      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+##      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+##      properties:
+##        spring.json.trusted.packages: "*"
+##  application:
+##    name: payment-service
+##  datasource:
+##    url: jdbc:mysql://localhost:3306/payment_db
+##    username: root
+##    password: root
+##  jpa:
+##    hibernate:
+##      ddl-auto: update
+##    show-sql: true
+##  mail:
+##    host: smtp.gmail.com
+##    port: 587
+##    username: ${MAIL_USERNAME:divyasjain9078@gmail.com}
+##    password: ${MAIL_PASSWORD:gftdfzcgceqlhvmw}
+##    properties:
+##      mail.smtp.auth: true
+##      mail.smtp.starttls.enable: true
+##server:
+##  port: 8084
+##order:
+## service:
+##  url: http://localhost:8082 
+##eureka:
+##  client:
+##    register-with-eureka: true
+##    fetch-registry: true
+##    service-url:
+##      defaultZone: http://localhost:8761/eureka
+##razorpay:
+##  key: ${RAZORPAY_KEY:rzp_test_SEQHT7tqw33nRK}
+##  secret: ${RAZORPAY_SECRET:jE5vrELN6ipS2aBYS2VPn52t}
+#
+#spring:
+#
+#  application:
+#
+#    name: payment-service
+#
+#  datasource:
+#
+#    url: jdbc:mysql://localhost:3306/payment_db
+#
+#    username: root
+#
+#    password: root
+#
+#  jpa:
+#
+#    hibernate:
+#
+#      ddl-auto: update
+#
+#    show-sql: true
+#
+#  mail:
+#
+#    host: smtp.gmail.com
+#
+#    port: 587
+#
+#    username: ${MAIL_USERNAME:divyasjain9078@gmail.com}
+#
+#    password: ${MAIL_PASSWORD:gftdfzcgceqlhvmw}
+#
+#    properties:
+#
+#      mail.smtp.auth: true
+#
+#      mail.smtp.starttls.enable: true
+#
+#  kafka:
+#
+#    bootstrap-servers: localhost:9092
+#
+#    consumer:
+#
+#      group-id: payment-service-group
+#
+#      auto-offset-reset: latest
+#
+#      key-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+#
+#      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+#
+#      properties:
+#
+#        spring.deserializer.key.delegate.class: org.apache.kafka.common.serialization.StringDeserializer
+#
+#        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
+#
+#        spring.json.trusted.packages: "*"
+#
+#        spring.json.use.type.headers: false
+#
+#        spring.json.value.default.type: com.example.payment_service.event.OrderPlacedEvent
+#
+#server:
+#
+#  port: 8084
+#
+#order:
+#
+#  service:
+#
+#    url: http://localhost:8082
+#
+#eureka:
+#
+#  client:
+#
+#    register-with-eureka: true
+#
+#    fetch-registry: true
+#
+#    service-url:
+#
+#      defaultZone: http://localhost:8761/eureka
+#
+#razorpay:
+#
+#  key: ${RAZORPAY_KEY:rzp_test_SEQHT7tqw33nRK}
+#
+#  secret: ${RAZORPAY_SECRET:jE5vrELN6ipS2aBYS2VPn52t}
+# 
+spring:
+  application:
+    name: payment-service
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/payment_db
+    username: root
+    password: root
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USERNAME:divyasjain9078@gmail.com}
+    password: ${MAIL_PASSWORD:gftdfzcgceqlhvmw}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+
+  kafka:
+    bootstrap-servers: localhost:9092
+
+    consumer:
+      group-id: payment-service-group
+      auto-offset-reset: latest
+      key-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.key.delegate.class: org.apache.kafka.common.serialization.StringDeserializer
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
+        spring.json.trusted.packages: "*"
+        spring.json.use.type.headers: false
+        spring.json.value.default.type: com.example.payment_service.event.OrderPlacedEvent
+
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.add.type.headers: false
+
+    topic:
+      payment: payment.completed
+
+server:
+  port: 8084
+
+order:
+  service:
+    url: http://localhost:8082
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+razorpay:
+  key: ${RAZORPAY_KEY:rzp_test_SEQHT7tqw33nRK}
+  secret: ${RAZORPAY_SECRET:jE5vrELN6ipS2aBYS2VPn52t}
+
+app:
+  payments:
+    skip-signature-check: true

@@ -1,0 +1,46 @@
+package com.onlineshop.order.dto;
+ 
+public class OrderRequest {
+
+    private Long orderId;
+
+    private String status; // e.g., "SHIPPED", "DELIVERED", "CANCELLED"
+ 
+    public OrderRequest() {
+
+    }
+ 
+    public OrderRequest(Long orderId, String status) {
+
+        this.orderId = orderId;
+
+        this.status = status;
+
+    }
+ 
+    public Long getOrderId() {
+
+        return orderId;
+
+    }
+ 
+    public void setOrderId(Long orderId) {
+
+        this.orderId = orderId;
+
+    }
+ 
+    public String getStatus() {
+
+        return status;
+
+    }
+ 
+    public void setStatus(String status) {
+
+        this.status = status;
+
+    }
+
+}
+ 

@@ -1,0 +1,5 @@
+package com.onlineshop.order.event;
+
+public class PaymentCompletedEvent {
+
+}

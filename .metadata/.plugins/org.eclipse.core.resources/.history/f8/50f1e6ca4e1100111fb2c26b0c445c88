@@ -1,0 +1,6 @@
+package com.example.payment_service.event;
+
+public class Snippet {
+	String email = userClient.getUserEmail(payment.getUserId()).getEmail();
+}
+

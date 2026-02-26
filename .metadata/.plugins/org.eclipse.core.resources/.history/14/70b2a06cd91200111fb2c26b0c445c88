@@ -1,0 +1,24 @@
+package com.example.payment_service.service;
+ 
+import com.example.payment_service.model.UserResponse;
+import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
+ 
+@Service
+@RequiredArgsConstructor
+public class UserRestClient {
+ 
+    private final RestTemplate restTemplate;
+ 
+    @Value("${user.service.url:http://localhost:8}")
+    private String userServiceUrl;
+ 
+    public String fetchUserEmail(Long userId) {
+        String url = userServiceUrl + "/api/users/" + userId + "/email";
+        UserResponse res = restTemplate.getForObject(url, UserResponse.class);
+        return (res != null) ? res.getEmail() : null;
+    }
+}
+ 

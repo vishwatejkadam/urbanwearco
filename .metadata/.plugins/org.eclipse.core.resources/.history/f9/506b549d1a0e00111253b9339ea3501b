@@ -1,0 +1,60 @@
+#spring:
+#  application:
+#    name: ORDER_SERVICE
+# 
+#  datasource:
+#    url: jdbc:mysql://localhost:3306/onlineshop
+#    username: root
+#    password: root
+#    driver-class-name: com.mysql.cj.jdbc.Driver
+# 
+#  jpa:
+#    hibernate:
+#      ddl-auto: update
+#    database-platform: org.hibernate.dialect.MySQLDialect
+#    show-sql: true
+# 
+#server:
+#  port: 8010
+# 
+#eureka:
+#  client:
+#    register-with-eureka: true
+#    fetch-registry: true
+#    service-url:
+#      defaultZone: http://localhost:8761/eureka
+spring:
+  application:
+    name: order-service
+ 
+  datasource:
+    url: jdbc:mysql://localhost:3306/orderservice
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+ 
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.MySQLDialect
+    show-sql: true
+ 
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    topic:
+      order: order.placed
+ 
+server:
+  port: 8010
+ 
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+ 
+ 

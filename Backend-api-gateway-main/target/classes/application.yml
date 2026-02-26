@@ -1,0 +1,111 @@
+server:
+  port: 8765
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        # User Service - Public routes (no JWT filter)
+        - id: user-service-login
+          uri: lb://user-service
+          predicates:
+            - Path=/api/users/login
+        - id: user-service-register
+          uri: lb://user-service
+          predicates:
+            - Path=/api/users/register
+        - id: user-service-verify
+          uri: lb://user-service
+          predicates:
+            - Path=/api/users/verify/**
+        # User Service - Protected routes (with JWT filter)
+        - id: user-service-protected
+          uri: lb://user-service
+          predicates:
+            - Path=/api/users/**
+          filters:
+            - name: JwtAuthenticationFilter
+        # Product Service - Public
+        - id: product-service
+          uri: lb://product-service
+          predicates:
+            - Path=/api/products/**
+        # Order Service - Protected
+        - id: order-service
+          uri: lb://order-service
+          predicates:
+            - Path=/api/orders/**
+          filters:
+            - name: JwtAuthenticationFilter
+        # Cart Service - Protected
+        - id: cart-service
+          uri: lb://order-service
+          predicates:
+            - Path=/api/cart/**
+          filters:
+            - name: JwtAuthenticationFilter
+        # Payment Service - Protected
+        - id: payment-service
+          uri: lb://payment-service
+          predicates:
+            - Path=/api/payments/**
+          filters:
+            - name: JwtAuthenticationFilter
+        # Notification Service - Protected
+        - id: notification-service
+          uri: lb://NOTIFICATIONSERVICEWITHKAFKA
+          predicates:
+            - Path=/api/notifications/**
+          filters:
+            - name: JwtAuthenticationFilter
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins: 
+              - "http://localhost:3000"
+              - "http://localhost:3001"
+              - "http://localhost:5173"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+              - PATCH
+            allowedHeaders: "*"
+            allowCredentials: true
+            maxAge: 3600
+
+# JWT Configuration
+jwt:
+  secret: ${JWT_SECRET:mySecretKeyForJWTTokenGenerationAndValidationPurpose12345}
+  expiration: 86400000  # 24 hours in milliseconds
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    reactor.netty.http.client: DEBUG
